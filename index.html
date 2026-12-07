@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Block Drop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Chakra+Petch:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-state="title">
+  <div class="app">
+    <!-- 상단 바 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">BLOCK DROP</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn ghost small" id="btn-pause" data-cmd="pause" disabled>일시정지</button>
+        <button class="btn danger small" id="btn-quit" data-cmd="quit" disabled>게임 종료</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- 왼쪽: 홀드 + 점수 -->
+      <aside class="side">
+        <section class="card">
+          <h3 class="card-title">홀드</h3>
+          <canvas id="hold" class="mini"></canvas>
+        </section>
+
+        <section class="card stats">
+          <div class="stat stat-main">
+            <span>점수</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><span>레벨</span><strong id="level">1</strong></div>
+            <div class="stat"><span>라인</span><strong id="lines">0</strong></div>
+          </div>
+          <div class="progress" title="다음 레벨까지"><i id="level-progress"></i></div>
+          <div class="stat stat-best"><span>최고 기록</span><strong id="best">0</strong></div>
+        </section>
+      </aside>
+
+      <!-- 가운데: 게임판 -->
+      <div class="stage" id="stage">
+        <canvas id="board"></canvas>
+
+        <div class="toast" id="toast"><strong></strong><span></span></div>
+
+        <!-- 시작 화면 -->
+        <div class="screen" id="screen-title">
+          <div class="screen-card">
+            <span class="brand-icon large"><i></i><i></i><i></i><i></i></span>
+            <h1 class="title">BLOCK<br />DROP</h1>
+            <p class="muted">최고 기록 <b id="title-best">0</b></p>
+            <button class="btn primary" data-cmd="start">게임 시작</button>
+            <p class="hint">Enter 키로 시작</p>
+          </div>
+        </div>
+
+        <!-- 일시정지 -->
+        <div class="screen" id="screen-pause" hidden>
+          <div class="screen-card">
+            <h2>일시정지</h2>
+            <button class="btn primary" data-cmd="resume">계속하기</button>
+            <button class="btn ghost" data-cmd="start">다시 시작</button>
+            <button class="btn danger" data-cmd="quit">게임 종료</button>
+          </div>
+        </div>
+
+        <!-- 종료 확인 -->
+        <div class="screen" id="screen-confirm" hidden>
+          <div class="screen-card">
+            <h2>게임을 종료할까요?</h2>
+            <p class="muted">진행 중인 게임은 저장되지 않아요.</p>
+            <button class="btn danger" data-cmd="confirm-quit">종료하기</button>
+            <button class="btn ghost" data-cmd="resume">취소</button>
+          </div>
+        </div>
+
+        <!-- 결과 화면 -->
+        <div class="screen" id="screen-over" hidden>
+          <div class="screen-card">
+            <h2 id="over-title">GAME OVER</h2>
+            <span class="badge" id="over-record" hidden>신기록!</span>
+            <div class="result">
+              <div><span>점수</span><strong id="over-score">0</strong></div>
+              <div><span>라인</span><strong id="over-lines">0</strong></div>
+              <div><span>레벨</span><strong id="over-level">1</strong></div>
+            </div>
+            <button class="btn primary" data-cmd="start">다시 하기</button>
+            <button class="btn ghost" data-cmd="title">메인 화면</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽: 다음 블록 + 조작법 -->
+      <aside class="side">
+        <section class="card">
+          <h3 class="card-title">다음</h3>
+          <canvas id="next" class="mini"></canvas>
+        </section>
+
+        <section class="card help">
+          <h3 class="card-title">조작법</h3>
+          <dl>
+            <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>이동</dd>
+            <dt><kbd>↓</kbd></dt><dd>내리기</dd>
+            <dt><kbd>Space</kbd></dt><dd>즉시 낙하</dd>
+            <dt><kbd>↑</kbd><kbd>X</kbd></dt><dd>회전</dd>
+            <dt><kbd>Z</kbd></dt><dd>반대 회전</dd>
+            <dt><kbd>C</kbd></dt><dd>홀드</dd>
+            <dt><kbd>P</kbd></dt><dd>일시정지</dd>
+            <dt><kbd>Q</kbd></dt><dd>게임 종료</dd>
+          </dl>
+        </section>
+      </aside>
+    </main>
+
+    <!-- 모바일 터치 버튼 -->
+    <nav class="touch">
+      <button data-action="left" aria-label="왼쪽">◀</button>
+      <button data-action="soft" aria-label="내리기">▼</button>
+      <button data-action="right" aria-label="오른쪽">▶</button>
+      <button data-action="cw" aria-label="회전">⟳</button>
+      <button data-action="hard" aria-label="바로 떨어뜨리기">⤓</button>
+      <button data-action="hold" aria-label="홀드">H</button>
+    </nav>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

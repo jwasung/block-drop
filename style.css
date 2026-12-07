@@ -1,0 +1,366 @@
+/* ===========================================================
+   토큰
+   =========================================================== */
+:root {
+  --bg: #070a16;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-strong: rgba(14, 18, 36, 0.92);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #e8ebf7;
+  --muted: #7d86a9;
+  --accent: #7c5cff;
+  --accent-2: #22d3ee;
+  --danger: #ff5d73;
+  --radius: 14px;
+  --font-title: "Orbitron", "Segoe UI", sans-serif;
+  --font-num: "Chakra Petch", "Segoe UI", sans-serif;
+  --font-text: "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  color: var(--text);
+  font-family: var(--font-text);
+  background:
+    radial-gradient(600px 400px at 15% 10%, rgba(124, 92, 255, 0.18), transparent 70%),
+    radial-gradient(500px 400px at 85% 90%, rgba(34, 211, 238, 0.12), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--bg);
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===========================================================
+   상단 바
+   =========================================================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(8px);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-name {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 3px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* T자 블록 아이콘 */
+.brand-icon {
+  display: grid;
+  grid-template-columns: repeat(3, 7px);
+  grid-template-rows: repeat(2, 7px);
+  gap: 2px;
+}
+.brand-icon i { border-radius: 2px; background: var(--accent); }
+.brand-icon i:nth-child(1) { grid-column: 2; background: var(--accent-2); }
+.brand-icon.large { grid-template-columns: repeat(3, 16px); grid-template-rows: repeat(2, 16px); gap: 4px; }
+.brand-icon.large i { border-radius: 4px; }
+
+.topbar-actions { display: flex; gap: 8px; }
+
+/* ===========================================================
+   버튼
+   =========================================================== */
+.btn {
+  font: 600 15px var(--font-text);
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 11px 20px;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.12s, background 0.12s, opacity 0.12s;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.15); transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn:disabled { opacity: 0.35; cursor: default; }
+.btn.small { padding: 7px 14px; font-size: 13px; border-radius: 8px; }
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), #5b8cff);
+  box-shadow: 0 6px 20px rgba(124, 92, 255, 0.35);
+}
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border);
+}
+.btn.danger {
+  background: rgba(255, 93, 115, 0.14);
+  border-color: rgba(255, 93, 115, 0.4);
+  color: #ffb3bf;
+}
+.btn.danger:hover:not(:disabled) { background: rgba(255, 93, 115, 0.25); }
+
+/* ===========================================================
+   레이아웃
+   =========================================================== */
+.layout {
+  display: grid;
+  grid-template-columns: 168px auto 168px;
+  gap: 16px;
+  align-items: start;
+}
+
+.side { display: flex; flex-direction: column; gap: 16px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  backdrop-filter: blur(8px);
+}
+
+.card-title {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+canvas.mini { display: block; width: 100%; height: auto; }
+
+/* 점수 */
+.stats { display: flex; flex-direction: column; gap: 12px; }
+.stat span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.stat strong {
+  font-family: var(--font-num);
+  font-weight: 600;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-main strong { font-size: 26px; font-weight: 800; }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat-best { padding-top: 12px; border-top: 1px solid var(--border); }
+.stat-best strong { font-size: 15px; color: var(--accent-2); }
+
+.progress {
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  transition: width 0.3s;
+}
+
+/* 조작법 */
+.help dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 10px;
+  align-items: center;
+  font-size: 12px;
+}
+.help dd { color: var(--muted); }
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 5px;
+  margin-right: 3px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  font: 500 11px/19px var(--font-text);
+  text-align: center;
+  color: var(--text);
+}
+
+/* ===========================================================
+   게임판
+   =========================================================== */
+.stage {
+  position: relative;
+  border-radius: var(--radius);
+  padding: 6px;
+  background: rgba(10, 13, 28, 0.85);
+  border: 1px solid var(--border);
+  box-shadow: 0 0 0 1px rgba(124, 92, 255, 0.08), 0 20px 60px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.4s, border-color 0.4s;
+}
+.stage.danger {
+  border-color: rgba(255, 93, 115, 0.45);
+  box-shadow: 0 0 30px rgba(255, 93, 115, 0.25), 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+#board {
+  display: block;
+  height: min(640px, calc(100vh - 130px));
+  width: auto;
+  border-radius: 8px;
+}
+
+/* 오버레이 화면 */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: rgba(7, 10, 22, 0.72);
+  backdrop-filter: blur(6px);
+  animation: fade 0.2s ease-out;
+}
+.screen[hidden] { display: none; }
+
+.screen-card {
+  width: 100%;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.screen-card .btn { width: 100%; }
+.screen-card h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+
+.title {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 38px;
+  line-height: 1.05;
+  letter-spacing: 4px;
+  margin: 6px 0 2px;
+  background: linear-gradient(180deg, #fff, #a9b3ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.muted { color: var(--muted); font-size: 13px; }
+.muted b { color: var(--accent-2); font-family: var(--font-num); }
+.hint { color: var(--muted); font-size: 11px; opacity: 0.7; }
+
+#over-title { font-family: var(--font-title); letter-spacing: 2px; }
+
+.badge {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1b1300;
+  background: linear-gradient(90deg, #facc15, #fb923c);
+  animation: pop 0.5s ease-out;
+}
+.badge[hidden] { display: none; }
+
+.result {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 6px 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.result span { display: block; font-size: 11px; color: var(--muted); }
+.result strong { font-family: var(--font-num); font-size: 17px; }
+
+/* 줄 제거 알림 */
+.toast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+}
+.toast strong {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(124, 92, 255, 0.9);
+}
+.toast span { font-family: var(--font-num); font-size: 14px; color: var(--accent-2); }
+.toast.show { animation: toast 1s ease-out forwards; }
+
+@keyframes toast {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.9); }
+  15%  { opacity: 1; transform: translateY(0) scale(1.05); }
+  30%  { transform: scale(1); }
+  75%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===========================================================
+   모바일
+   =========================================================== */
+.touch { display: none; }
+
+@media (max-width: 760px), (pointer: coarse) {
+  body { padding: 10px; align-items: flex-start; }
+  .app { gap: 10px; width: 100%; }
+  .layout { grid-template-columns: 78px 1fr 78px; gap: 8px; }
+  .side { gap: 8px; }
+  .card { padding: 8px; }
+  .card-title { font-size: 10px; margin-bottom: 6px; }
+  .help { display: none; }
+  .stat strong { font-size: 13px; }
+  .stat-main strong { font-size: 15px; }
+  .stat-grid { grid-template-columns: 1fr; }
+  .brand-name { font-size: 13px; letter-spacing: 2px; }
+  .stage { padding: 4px; justify-self: center; }
+  #board { height: min(calc(100svh - 210px), calc((100vw - 200px) * 2)); }
+
+  .touch {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .touch button {
+    height: 56px;
+    font-size: 20px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    touch-action: none;
+  }
+  .touch button:active { background: rgba(124, 92, 255, 0.3); }
+}
